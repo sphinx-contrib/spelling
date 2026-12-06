@@ -34,6 +34,9 @@ Next
 - `#234 <https://github.com/sphinx-contrib/spelling/issues/234>`__ Fix bug
   where nodes with no source information would cause a TypeError. Reported by
   Trevor Gross, Ronnie Dutta, and Nico Gulden.
+- `#224 <https://github.com/sphinx-contrib/spelling/issues/224>`__ Add
+  ``spelling_ignore_version_words`` option to treat tokens from Sphinx
+  ``version`` and ``release`` values as known words.
 
 Bug Fixes
 ---------

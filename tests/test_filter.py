@@ -153,3 +153,21 @@ def test_pypi_filter_factory():
     f = filters.PyPIFilterFactory()
     assert "sphinxcontrib-spelling" in f.words
     assert "setuptools" in f.words
+
+
+def test_version_filter_factory():
+    factory = filters.VersionFilterFactory(
+        version="10.0.1.dev100",
+        release="10.0.1.dev100+gf84df246",
+    )
+    f = factory(None)
+    for word in ("dev", "gf", "df"):
+        assert f._skip(word)
+    assert not f._skip("mispeling")
+
+
+def test_version_filter_factory_empty():
+    factory = filters.VersionFilterFactory(version="", release=None)
+    f = factory(None)
+    assert f.word_set == set()
+    assert not f._skip("dev")

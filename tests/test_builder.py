@@ -750,3 +750,79 @@ extensions = ['sphinxcontrib.spelling', 'mock_none_source']
     # The spelling check should still work and find the misspelling
     assert output_text is not None
     assert "(mispeling)" in output_text
+
+
+def test_ignore_version_words_default(sphinx_project):
+    srcdir, outdir = sphinx_project
+    add_file(
+        srcdir,
+        "conf.py",
+        """
+    extensions = ['sphinxcontrib.spelling']
+    version = '10.0.1'
+    release = '10.0.1.dev100+gf84df246'
+    """,
+    )
+    add_file(
+        srcdir,
+        "other.rst",
+        """
+    Second Document
+    ===============
+
+    Still accepts (|release|).
+    """,
+    )
+    add_file(
+        srcdir,
+        "contents.rst",
+        """
+    Version Test
+    ============
+
+    Version |version| and release |release| contain a known mispeling.
+
+    .. toctree::
+
+       other
+    """,
+    )
+
+    _stdout, stderr, output_text = get_sphinx_output(srcdir, outdir, "contents")
+    assert "cannot cache unpickable" not in stderr.getvalue()
+    assert output_text is not None
+    assert "(mispeling)" in output_text
+    assert "(dev)" not in output_text
+    assert "(gf)" not in output_text
+    assert "(df)" not in output_text
+    assert not os.path.exists(os.path.join(outdir, "other.spelling"))
+
+
+def test_ignore_version_words_disabled(sphinx_project):
+    srcdir, outdir = sphinx_project
+    add_file(
+        srcdir,
+        "conf.py",
+        """
+    extensions = ['sphinxcontrib.spelling']
+    version = '10.0.1'
+    release = '10.0.1.dev100+gf84df246'
+    spelling_ignore_version_words = False
+    """,
+    )
+    add_file(
+        srcdir,
+        "contents.rst",
+        """
+    Version Test
+    ============
+
+    Release |release| is checked normally.
+    """,
+    )
+
+    _stdout, _stderr, output_text = get_sphinx_output(srcdir, outdir, "contents")
+    assert output_text is not None
+    assert "(dev)" in output_text
+    assert "(gf)" in output_text
+    assert "(df)" in output_text

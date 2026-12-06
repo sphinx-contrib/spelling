@@ -229,6 +229,20 @@ class ImportableModuleFilter(Filter):
         return word in self.found_modules
 
 
+class VersionFilterFactory(IgnoreWordsFilterFactory):
+    """Build an IgnoreWordsFilter for tokens in Sphinx version strings."""
+
+    def __init__(self, version="", release="", tokenizer_lang="en_US"):
+        words = set()
+        raw = [str(v) for v in (version, release) if v]
+        if raw:
+            tokenizer = get_tokenizer(tokenizer_lang, filters=[])
+            words = {word for word, _ in tokenizer(" ".join(raw))}
+            words.update(raw)
+            logger.debug("ignoring version words %s", sorted(words))
+        super().__init__(words)
+
+
 class ContributorFilter(IgnoreWordsFilter):
     """Accept information about contributors as spelled correctly.
 

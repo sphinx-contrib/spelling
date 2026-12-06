@@ -51,6 +51,8 @@ def setup(app):
     app.add_config_value("spelling_ignore_importable_modules", True, "env")
     # Treat contributor names from git history as spelled correctly
     app.add_config_value("spelling_ignore_contributor_names", True, "env")
+    # Treat tokens from Sphinx version and release settings as spelled correctly
+    app.add_config_value("spelling_ignore_version_words", True, "env")
     # Add any user-defined filter classes
     app.add_config_value("spelling_filters", [], "env")
     # Set a user-provided list of files to ignore
