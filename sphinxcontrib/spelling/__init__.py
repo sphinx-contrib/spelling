@@ -29,6 +29,8 @@ def setup(app):
     app.add_config_value("spelling_suggestion_limit", 0, "env")
     # Report the whole line that has the error
     app.add_config_value("spelling_show_whole_line", True, "env")
+    # Include the 1-based column number after the line number in output
+    app.add_config_value("spelling_show_column", False, "env")
     # Emit misspelling as a sphinx warning instead of info message
     app.add_config_value("spelling_warning", False, "env")
     # Set the language for the text

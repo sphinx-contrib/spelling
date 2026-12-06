@@ -750,3 +750,50 @@ extensions = ['sphinxcontrib.spelling', 'mock_none_source']
     # The spelling check should still work and find the misspelling
     assert output_text is not None
     assert "(mispeling)" in output_text
+
+
+def test_show_column_enabled(sphinx_project):
+    srcdir, outdir = sphinx_project
+    add_file(
+        srcdir,
+        "conf.py",
+        """
+    extensions = ['sphinxcontrib.spelling']
+    spelling_show_column = True
+    spelling_warning = True
+    """,
+    )
+    add_file(
+        srcdir,
+        "contents.rst",
+        """
+    Heading
+    =======
+
+    This might not be useable yet.
+    """,
+    )
+
+    _stdout, stderr, output_text = get_sphinx_output(srcdir, outdir, "contents")
+    assert output_text is not None
+    assert "contents.rst:5:19: (useable)" in output_text
+    assert "contents.rst:5:19: : Spell check:" in stderr.getvalue()
+
+
+def test_show_column_disabled_by_default(sphinx_project):
+    srcdir, outdir = sphinx_project
+    add_file(
+        srcdir,
+        "contents.rst",
+        """
+    Heading
+    =======
+
+    This might not be useable yet.
+    """,
+    )
+
+    _stdout, _stderr, output_text = get_sphinx_output(srcdir, outdir, "contents")
+    assert output_text is not None
+    assert "contents.rst:5: (useable)" in output_text
+    assert "contents.rst:5:19:" not in output_text

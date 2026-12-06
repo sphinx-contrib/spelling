@@ -71,6 +71,12 @@ Output Options
   misspelled word is printed, for more context about the location of each
   word.  Defaults to True.
 
+``spelling_show_column=False``
+
+  Boolean controlling whether the 1-based column number within the line
+  is included after the line number (``file:line:column:``). Defaults to
+  ``False``.
+
 ``spelling_warning=False``
 
   Boolean controlling whether a misspelling is emitted as a sphinx

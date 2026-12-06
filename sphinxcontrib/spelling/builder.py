@@ -235,16 +235,27 @@ class SpellingBuilder(Builder):
                 source = "<unknown>"
 
             # Check the text of the node.
-            misspellings = self.checker.check(node.astext())
-            for word, suggestions, context_line, line_offset in misspellings:
+            misspellings = self.checker.check_locations(node.astext())
+            for (
+                word,
+                suggestions,
+                context_line,
+                line_offset,
+                column,
+            ) in misspellings:
                 # Avoid TypeError on nodes lacking a line number
                 # This happens for some node originating from docstrings
                 lineno = node_lineno
                 if lineno is not None:
                     lineno += line_offset
 
+                if lineno is not None and self.config.spelling_show_column:
+                    location = f"{source}:{lineno}:{column}"
+                else:
+                    location = f"{source}:{lineno}"
+
                 msg_parts = [
-                    f"{source}:{lineno}: ",
+                    f"{location}: ",
                     "Spell check",
                     red(word),
                 ]
@@ -256,7 +267,7 @@ class SpellingBuilder(Builder):
                     logger.warning(msg)
                 elif self.config.spelling_verbose:
                     logger.info(msg)
-                yield f"{source}:{lineno}: ({word}) {self.format_suggestions(suggestions)} {context_line}\n"
+                yield f"{location}: ({word}) {self.format_suggestions(suggestions)} {context_line}\n"
 
         self.checker.pop_filters()
         return
