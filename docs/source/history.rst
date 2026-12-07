@@ -24,8 +24,8 @@
    unicode
    unmaintained
 
-Next
-====
+8.0.3
+=====
 
 - Pin ruff in linter configuration and fix known issues.
 - `#212 <https://github.com/sphinx-contrib/spelling/issues/212>`__ Restore
