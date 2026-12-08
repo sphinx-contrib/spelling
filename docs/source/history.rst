@@ -36,6 +36,9 @@
 - `#234 <https://github.com/sphinx-contrib/spelling/issues/234>`__ Fix bug
   where nodes with no source information would cause a TypeError. Reported by
   Trevor Gross, Ronnie Dutta, and Nico Gulden.
+- `#127 <https://github.com/sphinx-contrib/spelling/issues/127>`__ Add
+  ``spelling_show_column`` configuration option to include 1-based column
+  numbers in spelling error locations.
 
 Bug Fixes
 ---------

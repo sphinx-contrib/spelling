@@ -5,7 +5,11 @@
 
 import os
 
-from sphinxcontrib.spelling.checker import SpellingChecker, line_of_index
+from sphinxcontrib.spelling.checker import (
+    SpellingChecker,
+    column_of_index,
+    line_of_index,
+)
 
 
 def test_errors_only():
@@ -86,3 +90,23 @@ def test_line_of_index_multi_line():
     assert line_of_index(text, 13) == "bar baz"
 
     assert line_of_index(text, 14) == ""
+
+
+def test_column_of_index():
+    text = "Line one\nThis txt is wrong"
+    assert column_of_index(text, 0) == 1
+    assert column_of_index(text, 4) == 5
+    assert column_of_index(text, 9) == 1
+    assert column_of_index(text, 14) == 6
+
+
+def test_check_locations_column():
+    checker = SpellingChecker(
+        lang="en_US",
+        suggest=False,
+        word_list_filename=None,
+        context_line=True,
+    )
+    text = "Line one\nThis might not be useable yet"
+    results = list(checker.check_locations(text))
+    assert results == [("useable", [], "This might not be useable yet", 1, 19)]
