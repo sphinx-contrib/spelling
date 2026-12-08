@@ -27,6 +27,7 @@ class SpellingChecker:
         tokenizer_lang="en_US",
         filters=None,
         context_line=False,
+        post_filters=None,
     ):
         if enchant_import_error is not None:
             raise RuntimeError(
@@ -36,6 +37,8 @@ class SpellingChecker:
             filters = []
         self.dictionary = enchant.DictWithPWL(lang, word_list_filename)
         self.tokenizer = get_tokenizer(tokenizer_lang, filters=filters)
+        if post_filters:
+            self.push_filters(post_filters)
         self.original_tokenizer = self.tokenizer
         self.suggest = suggest
         self.context_line = context_line

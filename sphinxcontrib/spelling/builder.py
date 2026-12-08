@@ -73,6 +73,16 @@ class SpellingBuilder(Builder):
         if self.config.spelling_ignore_contributor_names:
             logger.info("Ignoring contributor names")
             f.append(filters.ContributorFilter)
+        post_filters = []
+        if self.config.spelling_ignore_version_words:
+            logger.info("Ignoring version and release words")
+            post_filters.append(
+                filters.VersionFilterFactory(
+                    version=getattr(self.config, "version", ""),
+                    release=getattr(self.config, "release", ""),
+                    tokenizer_lang=self.config.tokenizer_lang,
+                )
+            )
         f.extend(self._load_filter_classes(self.config.spelling_filters))
 
         if not os.path.isdir(self.outdir):
@@ -88,6 +98,7 @@ class SpellingBuilder(Builder):
             word_list_filename=word_list,
             filters=f,
             context_line=self.config.spelling_show_whole_line,
+            post_filters=post_filters,
         )
 
     def _load_filter_classes(self, filters):

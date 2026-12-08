@@ -123,6 +123,12 @@ returned by the tokenizer to be checked.
   Boolean controlling whether contributor names taken from the git
   history for the repository are considered as spelled correctly.
 
+``spelling_ignore_version_words=True``
+
+  Boolean controlling whether word tokens extracted from Sphinx's
+  ``version`` and ``release`` configuration values are considered as
+  spelled correctly. Defaults to ``True``.
+
 ``spelling_filters=[]``
 
   List of importable filter classes to be added to the tokenizer that
