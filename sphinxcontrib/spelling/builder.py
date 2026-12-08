@@ -7,6 +7,7 @@ import collections
 import importlib
 import os
 import tempfile
+from pathlib import Path
 from typing import ClassVar
 
 import docutils.nodes
@@ -187,12 +188,14 @@ class SpellingBuilder(Builder):
         """write the document"""
         lines = list(self._find_misspellings(docname, doctree))
         self.misspelling_count += len(lines)
+        output_filename = Path(self.outdir) / f"{docname}.spelling"
         if lines:
-            output_filename = os.path.join(self.outdir, f"{docname}.spelling")
             logger.info("Writing %s", output_filename)
-            ensuredir(os.path.dirname(output_filename))
-            with open(output_filename, "w", encoding="UTF-8") as output:
+            ensuredir(output_filename.parent)
+            with output_filename.open("w", encoding="UTF-8") as output:
                 output.writelines(lines)
+        else:
+            output_filename.unlink(missing_ok=True)
 
     def _find_misspellings(self, docname, doctree):
         excluded = Matcher(self.config.spelling_exclude_patterns)

@@ -298,6 +298,17 @@ def test_multiple_word_list_list(tmpdir):
     assert os.path.basename(results[1]) == "test_wordlist2.txt"
 
 
+def test_corrected_document_removes_previous_report(sphinx_project):
+    srcdir, outdir = sphinx_project
+    add_file(srcdir, "contents.rst", "A missspellling.")
+    _, _, report = get_sphinx_output(srcdir, outdir, "contents")
+    assert "missspellling" in report
+
+    add_file(srcdir, "contents.rst", "A correct word.")
+    _, _, report = get_sphinx_output(srcdir, outdir, "contents")
+    assert report is None
+
+
 def test_ignore_file(sphinx_project):
     srcdir, outdir = sphinx_project
     add_file(

@@ -27,6 +27,8 @@
 8.0.3
 =====
 
+- Remove a document’s old spelling report when a subsequent build finds no
+  misspellings in that document.
 - Pin ruff in linter configuration and fix known issues.
 - `#212 <https://github.com/sphinx-contrib/spelling/issues/212>`__ Restore
   spelling checks for document trees that only provide ``traverse()``.
