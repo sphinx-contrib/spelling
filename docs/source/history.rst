@@ -27,6 +27,9 @@
 Next
 ====
 
+8.1.0
+=====
+
 - Require CI checks to pass before approved pull requests are merged.
 - `#224 <https://github.com/sphinx-contrib/spelling/issues/224>`__ Add
   ``spelling_ignore_version_words`` option to treat tokens from Sphinx
