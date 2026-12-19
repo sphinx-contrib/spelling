@@ -30,12 +30,15 @@ Next
 - `#224 <https://github.com/sphinx-contrib/spelling/issues/224>`__ Add
   ``spelling_ignore_version_words`` option to treat tokens from Sphinx
   ``version`` and ``release`` values as known words.
+- Remove a document’s old spelling report when a subsequent build finds no
+  misspellings in that document. (contributed by lvuping)
+- `#127 <https://github.com/sphinx-contrib/spelling/issues/127>`__ Add
+  ``spelling_show_column`` configuration option to include 1-based column
+  numbers in spelling error locations. (contributed by vikashkumar302004)
 
 8.0.3
 =====
 
-- Remove a document’s old spelling report when a subsequent build finds no
-  misspellings in that document.
 - Pin ruff in linter configuration and fix known issues.
 - `#212 <https://github.com/sphinx-contrib/spelling/issues/212>`__ Restore
   spelling checks for document trees that only provide ``traverse()``.
@@ -45,9 +48,6 @@ Next
 - `#234 <https://github.com/sphinx-contrib/spelling/issues/234>`__ Fix bug
   where nodes with no source information would cause a TypeError. Reported by
   Trevor Gross, Ronnie Dutta, and Nico Gulden.
-- `#127 <https://github.com/sphinx-contrib/spelling/issues/127>`__ Add
-  ``spelling_show_column`` configuration option to include 1-based column
-  numbers in spelling error locations.
 
 Bug Fixes
 ---------
