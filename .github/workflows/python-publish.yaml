@@ -7,11 +7,12 @@ on:
   - push
 
 jobs:
-  build-n-publish:
-    name: Build and publish Python distributions to PyPI
-    if: ${{ github.repository_owner == 'sphinx-contrib' }}
-
+  build:
+    name: Build Python distributions
     runs-on: ubuntu-latest
+    if: ${{ github.repository_owner == 'sphinx-contrib' }}
+    permissions:
+      contents: read
 
     steps:
     - uses: actions/checkout@v7
@@ -28,13 +29,30 @@ jobs:
     - name: Build sdist and wheel
       run: |
         python -m build
-    # - name: Publish distribution to Test PyPI
-    #   uses: pypa/gh-action-pypi-publish@master
-    #   with:
-    #     password: ${{ secrets.test_pypi_password }}
-    #     repository_url: https://test.pypi.org/legacy/
-    - name: Publish distribution to PyPI
-      if: startsWith(github.ref, 'refs/tags')
-      uses: pypa/gh-action-pypi-publish@master
+
+    - name: Store distributions
+      uses: actions/upload-artifact@v7
       with:
-        password: ${{ secrets.pypi_password }}
+        name: python-package-distributions
+        path: dist/
+
+  publish:
+    name: Publish Python distributions to PyPI
+    needs: build
+    if: ${{ github.repository_owner == 'sphinx-contrib' && startsWith(github.ref, 'refs/tags') }}
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/sphinxcontrib-spelling
+    permissions:
+      id-token: write
+
+    steps:
+    - name: Retrieve distributions
+      uses: actions/download-artifact@v8
+      with:
+        name: python-package-distributions
+        path: dist/
+
+    - name: Publish distribution to PyPI
+      uses: pypa/gh-action-pypi-publish@release/v1
