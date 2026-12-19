@@ -30,7 +30,8 @@ Next
 - Require CI checks to pass before approved pull requests are merged.
 - `#224 <https://github.com/sphinx-contrib/spelling/issues/224>`__ Add
   ``spelling_ignore_version_words`` option to treat tokens from Sphinx
-  ``version`` and ``release`` values as known words.
+  ``version`` and ``release`` values as known words. (contributed by
+  vikashkumar302004)
 - Remove a document’s old spelling report when a subsequent build finds no
   misspellings in that document. (contributed by lvuping)
 - `#127 <https://github.com/sphinx-contrib/spelling/issues/127>`__ Add
