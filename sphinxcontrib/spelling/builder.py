@@ -89,6 +89,7 @@ class SpellingBuilder(Builder):
         if not os.path.isdir(self.outdir):
             os.mkdir(self.outdir)
 
+        self._wordlist_dir = None
         word_list = self.get_wordlist_filename()
         logger.info("Looking for custom word list in %s", word_list)
 
@@ -140,8 +141,11 @@ class SpellingBuilder(Builder):
         # If we have a list, the combined list is the first list plus all words
         # from the other lists. Otherwise, word_list is assumed to just be a
         # string.
-        temp_dir = tempfile.mkdtemp()
-        combined_word_list = os.path.join(temp_dir, "spelling_wordlist.txt")
+        if self._wordlist_dir is None:
+            self._wordlist_dir = tempfile.TemporaryDirectory()
+        combined_word_list = os.path.join(
+            self._wordlist_dir.name, "spelling_wordlist.txt"
+        )
 
         with open(combined_word_list, "w", encoding="UTF-8") as outfile:
             for word_file in self.get_configured_wordlist_filenames():
@@ -294,3 +298,9 @@ class SpellingBuilder(Builder):
     def finish(self):
         if self.misspelling_count:
             logger.warning("Found %d misspelled words", self.misspelling_count)
+
+    def cleanup(self):
+        if self._wordlist_dir is not None:
+            self._wordlist_dir.cleanup()
+            self._wordlist_dir = None
+        super().cleanup()

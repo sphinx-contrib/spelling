@@ -7,6 +7,7 @@ import contextlib
 import io
 import os
 import sys
+import tempfile
 import textwrap
 from unittest.mock import Mock
 
@@ -176,7 +177,8 @@ def test_ignore_literals(sphinx_project):
     assert output_text is None
 
 
-def test_several_word_lists(sphinx_project):
+def test_several_word_lists(sphinx_project, tmp_path, monkeypatch):
+    monkeypatch.setattr(tempfile, "tempdir", str(tmp_path))
     srcdir, outdir = sphinx_project
     add_file(
         srcdir,
@@ -219,6 +221,9 @@ def test_several_word_lists(sphinx_project):
     assert "(txt)" not in output_text
     # But not this one
     assert "(tihs)" in output_text
+    assert not list(tmp_path.glob("*/spelling_wordlist.txt"))
+    assert srcdir.join("test_wordlist.txt").isfile()
+    assert srcdir.join("test_wordlist2.txt").isfile()
 
 
 def _wordlist_sphinx_project(tmpdir, conf_contents):
