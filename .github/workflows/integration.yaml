@@ -17,13 +17,10 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Set up Python
-        uses: actions/setup-python@v7
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
         with:
-          python-version: '3.x'
-
-      - name: Install dependencies
-        run: python3 -m pip install hatch
+          python-version: "3.13"
 
       - name: Test
-        run: hatch run integration:django
+        run: uv run --extra test python integration_tests/build_django.py

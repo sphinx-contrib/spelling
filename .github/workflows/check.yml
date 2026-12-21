@@ -6,29 +6,36 @@ on:
 
 jobs:
   build:
+    name: build (${{ matrix.task.name }})
     runs-on: ubuntu-latest
     if: ${{ !startsWith(github.ref, 'refs/tags') }}
 
     strategy:
       fail-fast: false
       matrix:
-        hatch-environment:
-          - docs:build
-          - docs:check
-          - test:lint
+        task:
+          - name: docs:build
+            command: >-
+              uv run --extra docs sphinx-build -W -j auto -b html -d docs/build/doctrees docs/source docs/build/html &&
+              uv run --extra docs sphinx-build -W -j auto -b spelling -d docs/build/doctrees docs/source docs/build/spelling
+          - name: docs:check
+            command: uv run --extra docs sphinx-build -W -j auto -b spelling -d docs/build/doctrees docs/source docs/build/spelling
+          - name: test:lint
+            command: >-
+              uv run --extra test ruff check sphinxcontrib integration_tests tests &&
+              uv run --extra test ruff format --check sphinxcontrib integration_tests tests
 
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
-      - name: Set up Python
-        uses: actions/setup-python@v7
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
         with:
-          python-version: "3.x"
+          python-version: "3.13"
 
-      - name: Install dependencies
-        run: python -m pip install hatch
-
-      - name: Run
-        run: hatch run ${{ matrix.hatch-environment }}
+      - name: Run ${{ matrix.task.name }}
+        env:
+          ENABLE_SPELLING: "1"
+        run: ${{ matrix.task.command }}
