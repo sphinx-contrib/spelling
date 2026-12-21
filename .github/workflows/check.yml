@@ -12,23 +12,29 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        hatch-environment:
-          - docs:build
-          - docs:check
-          - test:lint
+        task:
+          - extra: docs
+            command: >-
+              sphinx-build -W -j auto -b html -d docs/build/doctrees docs/source docs/build/html &&
+              sphinx-build -W -j auto -b spelling -d docs/build/doctrees docs/source docs/build/spelling
+          - extra: docs
+            command: sphinx-build -W -j auto -b spelling -d docs/build/doctrees docs/source docs/build/spelling
+          - extra: test
+            command: >-
+              ruff check sphinxcontrib integration_tests tests &&
+              ruff format --check sphinxcontrib integration_tests tests
 
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
-      - name: Set up Python
-        uses: actions/setup-python@v7
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
         with:
-          python-version: "3.x"
+          python-version: "3.13"
 
-      - name: Install dependencies
-        run: python -m pip install hatch
-
-      - name: Run
-        run: hatch run ${{ matrix.hatch-environment }}
+      - name: Run ${{ matrix.extra }} checks
+        env:
+          ENABLE_SPELLING: "1"
+        run: uv run --extra ${{ matrix.task.extra }} ${{ matrix.task.command }}
