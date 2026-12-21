@@ -7,6 +7,7 @@ help:
 	@echo "installwebsite - deploy web version of docs"
 	@echo "develop        - install development version"
 	@echo "test           - run the test suite"
+	@echo "pkglint        - check the built package"
 
 
 .PHONY: sdist
@@ -37,7 +38,13 @@ register:
 # Testing
 .PHONY: test
 test:
-	tox
+	uv run --extra test python -m pytest --cov=sphinxcontrib.spelling --cov-report term-missing --log-level DEBUG tests
+
+.PHONY: pkglint
+pkglint:
+	uv build
+	uv run --extra test twine check dist/*.tar.gz dist/*.whl
+	uv run --extra test check-python-versions --only pyproject.toml,.github/workflows/test.yml
 
 develop:
-	python setup.py develop
+	uv sync --extra test --extra docs

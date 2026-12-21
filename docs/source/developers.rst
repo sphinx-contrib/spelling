@@ -17,9 +17,24 @@ integrate and will receive priority attention.
 Running tests
 =============
 
-To run the tests, you need ``tox`` installed, then just run
-``tox``. This should run the unit tests, the source code linter, and
-try to build the current documentation.
+Install `uv <https://docs.astral.sh/uv/>`__, then install the project
+and its development dependencies from the repository root:
+
+.. code-block:: console
+
+   $ uv sync --extra test --extra docs
+
+Run the unit tests and source code linter with:
+
+.. code-block:: console
+
+   $ uv run --extra test python -m pytest --cov=sphinxcontrib.spelling --cov-report term-missing --log-level DEBUG tests
+   $ uv run --extra test ruff check sphinxcontrib integration_tests tests
+   $ uv run --extra test ruff format --check sphinxcontrib integration_tests tests
+   $ uv run --extra test python integration_tests/build_django.py
+
+The last command runs the integration test that builds Django's
+documentation.
 
 Enchant C Library
 -----------------
@@ -40,20 +55,42 @@ output of `brew list enchant`.
 Coding style
 ============
 
-Python imports are formatted and sorted using `isort
-<https://pycqa.github.io/isort/>`__. To format all files, run:
+To format the Python source files, run:
 
 .. code-block:: console
 
-   $ tox -e style
+   $ uv run --extra test ruff format sphinxcontrib integration_tests tests
+
+To install and run the pre-commit hooks, use:
+
+.. code-block:: console
+
+   $ uv run --extra test pre-commit install
+   $ uv run --extra test pre-commit run --all-files
 
 Building Documentation
 ======================
 
 The documentation for sphinxcontrib.spelling is written in
-reStructuredText and converted to HTML using Sphinx. The build is
-driven by ``tox``. To build only the documentation, run ``tox -e
-docs``.
+reStructuredText and converted to HTML using Sphinx. To build it, run:
+
+.. code-block:: console
+
+   $ ENABLE_SPELLING=1 uv run --extra docs sphinx-build -W -j auto -b html -d docs/build/doctrees docs/source docs/build/html
+
+To check the documentation spelling, run:
+
+.. code-block:: console
+
+   $ ENABLE_SPELLING=1 uv run --extra docs sphinx-build -W -j auto -b spelling -d docs/build/doctrees docs/source docs/build/spelling
+
+To check the built package, run:
+
+.. code-block:: console
+
+   $ uv build
+   $ uv run --extra test twine check dist/*.tar.gz dist/*.whl
+   $ uv run --extra test check-python-versions --only pyproject.toml,.github/workflows/test.yml
 
 Contributing
 ============

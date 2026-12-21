@@ -27,6 +27,8 @@
 Next
 ====
 
+- Replace Hatch-managed development environments with uv and package extras.
+
 8.1.0
 =====
 

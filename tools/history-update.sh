@@ -2,6 +2,12 @@
 
 set -x
 
+# A pre-commit hook runs before the staged change is included in git history.
+if ! git diff --cached --quiet -- docs/source/history.rst; then
+    echo "Found a staged change to the history file."
+    exit 0
+fi
+
 git remote -v
 
 git branch -a
