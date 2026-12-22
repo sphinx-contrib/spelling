@@ -180,8 +180,8 @@ of a word.
 
   This text refers to :spelling:ignore:`docutils`.
 
-Identifiers and Tokenization
-============================
+Identifiers Containing Digits
+=============================
 
 PyEnchant does not include digits in the characters that make up a word
 token.  For example, ``pybind11`` is checked as ``pybind``.  The digits
