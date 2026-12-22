@@ -28,6 +28,9 @@
 Next
 ====
 
+- Create a GitHub release automatically when a version tag is pushed.
+  (contributed by dhellmann)
+
 9.1.0
 =====
 
