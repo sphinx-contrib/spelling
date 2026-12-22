@@ -20,7 +20,7 @@ jobs:
       - name: Set up uv
         uses: astral-sh/setup-uv@v7
         with:
-          python-version: "3.13"
+          python-version: "3.15"
 
       - name: Test
         run: uv run --extra test python integration_tests/build_django.py

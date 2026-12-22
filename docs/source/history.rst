@@ -29,6 +29,7 @@ Next
 
 - Use deliberately misspelled words in the column and version tests so they
   also pass with dictionaries that recognize ``useable`` and ``dev``.
+- Require Python 3.14 or newer.
 - Remove the temporary copy of combined word lists when the spelling
   build finishes.
 - Replace Hatch-managed development environments with uv and package extras.
