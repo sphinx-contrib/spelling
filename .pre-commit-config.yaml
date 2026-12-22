@@ -20,6 +20,12 @@ repos:
         types: [python]
         files: ^(sphinxcontrib|integration_tests|tests)/
         pass_filenames: false
+      - id: docs-spelling
+        name: Check documentation spelling
+        entry: uv run --extra docs sphinx-build -W -j auto -b spelling -d docs/build/doctrees docs/source docs/build/spelling
+        language: system
+        pass_filenames: false
+        always_run: true
       - id: history-update
         name: Check release history update
         entry: bash tools/history-update.sh
