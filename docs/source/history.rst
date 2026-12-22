@@ -28,10 +28,19 @@
 Next
 ====
 
+9.1.0
+=====
+
 - Support checking words against multiple dictionaries via ``spelling_lang``.
   (contributed by dhellmann)
 - Document PyEnchant's handling of identifiers containing digits and how to
   configure spelling exceptions. (contributed by dhellmann)
+- Remove the legacy XML-RPC package-name filter and its requests dependency.
+  (contributed by dhellmann)
+- Run documentation spelling checks in pre-commit. (contributed by dhellmann)
+- Update development instructions to use uv. (contributed by dhellmann)
+- Fix documentation spelling and the history-update branch listing. (contributed
+  by dhellmann)
 
 9.0.0
 =====
