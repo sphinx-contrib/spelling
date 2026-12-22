@@ -1,8 +1,12 @@
 builtins
 hoc
+iterable
 linter
 linters
 macOS
+pbr
+pre
+pyenchant
 pypi
 reStructuredText
 sphinxcontrib
@@ -13,5 +17,6 @@ wordfiles
 wordlist
 wordlists
 domaindata
+uv
 vikashkumar
 vikashkumar302004

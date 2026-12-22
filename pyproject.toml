@@ -29,7 +29,7 @@ classifiers = [
 
 requires-python = ">=3.14"
 
-dependencies = ["PyEnchant>=3.1.1", "Sphinx>=9.2.0", "requests>=2.32.3"]
+dependencies = ["PyEnchant>=3.1.1", "Sphinx>=9.2.0"]
 
 [project.optional-dependencies]
 docs = ["sphinx"]
