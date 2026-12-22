@@ -107,6 +107,6 @@ def test_check_locations_column():
         word_list_filename=None,
         context_line=True,
     )
-    text = "Line one\nThis might not be useable yet"
+    text = "Line one\nThis might not be mispeling yet"
     results = list(checker.check_locations(text))
-    assert results == [("useable", [], "This might not be useable yet", 1, 19)]
+    assert results == [("mispeling", [], "This might not be mispeling yet", 1, 19)]
