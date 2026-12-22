@@ -24,8 +24,8 @@
    unicode
    unmaintained
 
-Next
-====
+9.0.0
+=====
 
 - Check every occurrence of a contraction, including repetitions in the same
   document and in later documents.
