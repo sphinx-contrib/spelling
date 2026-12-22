@@ -180,6 +180,44 @@ of a word.
 
   This text refers to :spelling:ignore:`docutils`.
 
+Identifiers and Tokenization
+============================
+
+PyEnchant does not include digits in the characters that make up a word
+token.  For example, ``pybind11`` is checked as ``pybind``.  The digits
+are removed rather than treated as part of the identifier.
+
+Adding ``pybind11`` to a word list does not match the ``pybind`` token.
+Choose an exception based on how broadly you want to ignore the text:
+
+* Use the ``spelling:ignore`` role for a single occurrence::
+
+    This text uses :spelling:ignore:`pybind11`.
+
+* Use the ``spelling:word`` role for repeated occurrences in one
+  document, or use ``spelling:word-list`` for several names in that
+  document::
+
+    This text uses :spelling:word:`pybind11`.
+* Add a project or package name to ``spelling_word_list_filename`` when
+  the name itself, rather than a specific numeric suffix, is always valid.
+* Enable ``spelling_ignore_pypi_package_names=True`` to ignore names that
+  look like PyPI package names.
+* Put identifiers in inline literal markup, such as
+  ````pybind11````, or in a literal block to exclude them from checking.
+  Literal markup is the best choice for identifiers that should be ignored
+  without adding them to the dictionary.
+* Set ``spelling_ignore_version_words=True`` to ignore tokens from Sphinx's
+  ``version`` and ``release`` configuration values. This option defaults
+  to ``True``.
+
+Versions and dynamically generated names may contain digits, punctuation,
+or commit identifiers that PyEnchant cannot recognize as a single token.
+Custom ``spelling_filters`` receive the tokenizer's output and cannot
+reliably recover text that the tokenizer has already split.  If a name is
+code or an identifier, literal markup usually provides a more precise
+exception than a dictionary entry.
+
 Excluding Included Content
 ==========================
 
