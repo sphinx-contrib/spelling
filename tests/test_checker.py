@@ -5,6 +5,9 @@
 
 import os
 
+import pytest
+
+from sphinxcontrib.spelling import checker as checker_module
 from sphinxcontrib.spelling.checker import (
     SpellingChecker,
     column_of_index,
@@ -36,6 +39,77 @@ def test_with_suggestions():
         assert word == "txt"
         assert line == ""
         assert offset == 0
+
+
+def test_with_multiple_languages(monkeypatch):
+    class Dictionary:
+        def __init__(self, words, suggestions):
+            self.words = words
+            self.suggestions = suggestions
+
+        def check(self, word):
+            return word in self.words
+
+        def suggest(self, word):
+            return self.suggestions.get(word, [])
+
+    dictionaries = {
+        "en_US": Dictionary({"hello"}, {"blorf": ["blorp", "blurf"]}),
+        "fr_CH": Dictionary({"bonjour"}, {"blorf": ["blurf", "blarf"]}),
+    }
+    created_languages = []
+
+    def create_dictionary(language, _word_list_filename):
+        created_languages.append(language)
+        return dictionaries[language]
+
+    monkeypatch.setattr(checker_module.enchant, "DictWithPWL", create_dictionary)
+    checker = SpellingChecker(
+        lang=["en_US", "fr_CH"],
+        suggest=True,
+        word_list_filename=None,
+    )
+
+    results = list(checker.check("hello bonjour blorf"))
+
+    assert created_languages == ["en_US", "fr_CH"]
+    assert results == [("blorf", ["blorp", "blurf", "blarf"], "", 0)]
+
+
+def test_normalizes_comma_separated_languages(monkeypatch):
+    created_languages = []
+
+    def create_dictionary(language, _word_list_filename):
+        created_languages.append(language)
+        return object()
+
+    monkeypatch.setattr(checker_module.enchant, "DictWithPWL", create_dictionary)
+    SpellingChecker(
+        lang="en_US, fr_CH,en_US",
+        suggest=False,
+        word_list_filename=None,
+    )
+
+    assert created_languages == ["en_US", "fr_CH"]
+
+
+@pytest.mark.parametrize("languages", [[], ""])
+def test_rejects_empty_language_configuration(languages):
+    with pytest.raises(ValueError, match="spelling_lang"):
+        SpellingChecker(
+            lang=languages,
+            suggest=False,
+            word_list_filename=None,
+        )
+
+
+def test_rejects_invalid_language_configuration_type():
+    with pytest.raises(TypeError, match="spelling_lang"):
+        SpellingChecker(
+            lang=None,
+            suggest=False,
+            word_list_filename=None,
+        )
 
 
 def test_with_wordlist():

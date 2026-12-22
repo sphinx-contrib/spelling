@@ -35,7 +35,27 @@ class SpellingChecker:
             ) from enchant_import_error
         if filters is None:
             filters = []
-        self.dictionary = enchant.DictWithPWL(lang, word_list_filename)
+        if isinstance(lang, str):
+            languages = lang.split(",")
+        elif isinstance(lang, (list, tuple)):
+            languages = lang
+        else:
+            raise TypeError("spelling_lang must be a language code or a list of codes")
+
+        normalized_languages = []
+        for language in languages:
+            if not isinstance(language, str) or not language.strip():
+                raise ValueError("spelling_lang must not contain empty language codes")
+            language = language.strip()
+            if language not in normalized_languages:
+                normalized_languages.append(language)
+        if not normalized_languages:
+            raise ValueError("spelling_lang must contain at least one language code")
+
+        self.dictionaries = [
+            enchant.DictWithPWL(language, word_list_filename)
+            for language in normalized_languages
+        ]
         self.tokenizer = get_tokenizer(tokenizer_lang, filters=filters)
         if post_filters:
             self.push_filters(post_filters)
@@ -62,11 +82,18 @@ class SpellingChecker:
     def check_locations(self, text):
         """Yields bad words, suggestions, line text, line offset, and 1-based column."""
         for word, pos in self.tokenizer(text):
-            correct = self.dictionary.check(word)
-            if correct:
+            if any(dictionary.check(word) for dictionary in self.dictionaries):
                 continue
 
-            suggestions = self.dictionary.suggest(word) if self.suggest else []
+            suggestions = []
+            if self.suggest:
+                suggestions = list(
+                    dict.fromkeys(
+                        suggestion
+                        for dictionary in self.dictionaries
+                        for suggestion in dictionary.suggest(word)
+                    )
+                )
             line = line_of_index(text, pos) if self.context_line else ""
             line_offset = text.count("\n", 0, pos)
             column = column_of_index(text, pos)
