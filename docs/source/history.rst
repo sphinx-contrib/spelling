@@ -28,6 +28,9 @@
 Next
 ====
 
+- Document PyEnchant's handling of identifiers containing digits and how to
+  configure spelling exceptions. (contributed by dhellmann)
+
 9.0.0
 =====
 

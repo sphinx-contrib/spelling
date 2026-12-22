@@ -10,7 +10,7 @@ fi
 
 git remote -v
 
-git branch -a
+git branch -a | cat -
 
 # We only look at the files that have changed in the current PR, to
 # avoid problems when the template is changed in a way that is
