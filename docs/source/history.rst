@@ -41,6 +41,8 @@ Next
   build finishes. (contributed by lvuping)
 - Replace Hatch-managed development environments with uv and package extras.
   (contributed by dhellmann)
+- Remove the PyPI package-name filter and its requests dependency.
+  (contributed by dhellmann)
 
 8.1.0
 =====
