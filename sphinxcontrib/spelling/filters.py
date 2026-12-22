@@ -35,13 +35,10 @@ class AcronymFilter(Filter):
 class list_tokenize(tokenize):
     def __init__(self, words):
         super().__init__("")
-        self._words = words
+        self._words = iter(words)
 
     def next(self):
-        if not self._words:
-            raise StopIteration()
-        word = self._words.pop(0)
-        return (word, 0)
+        return (next(self._words), 0)
 
 
 class ContractionFilter(Filter):

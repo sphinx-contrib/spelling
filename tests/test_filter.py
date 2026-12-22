@@ -171,3 +171,10 @@ def test_version_filter_factory_empty():
     f = factory(None)
     assert f.word_set == set()
     assert not f._skip("dev")
+
+
+def test_repeated_contractions():
+    tokenizer = filters.ContractionFilter(get_tokenizer("en_US", []))
+    words = [word for word, _ in tokenizer("can't can't")]
+    assert words == ["can", "not", "can", "not"]
+    assert [word for word, _ in tokenizer("can't")] == ["can", "not"]

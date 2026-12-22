@@ -27,6 +27,8 @@
 Next
 ====
 
+- Check every occurrence of a contraction, including repetitions in the same
+  document and in later documents.
 - Use deliberately misspelled words in the column and version tests so they
   also pass with dictionaries that recognize ``useable`` and ``dev``.
 - Require Python 3.14 or newer.
