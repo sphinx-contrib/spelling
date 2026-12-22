@@ -10,8 +10,12 @@ Input Options
 
 ``spelling_lang='en_US'``
 
-  String specifying the language, as understood by PyEnchant and
-  enchant.  Defaults to ``en_US`` for US English.
+  Language code, as understood by PyEnchant and enchant. Defaults to
+  ``en_US`` for US English. To check text in multiple languages, provide
+  a list of codes, such as ``['en_US', 'fr_CH']``. A comma-separated string
+  such as ``'en_US,fr_CH'`` is also accepted, which is useful when setting
+  the option with Sphinx's ``-D`` command-line option. A word is accepted
+  if it appears in any configured language dictionary.
 
 ``tokenizer_lang='en_US'``
 
