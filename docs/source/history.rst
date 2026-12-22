@@ -28,6 +28,8 @@
 Next
 ====
 
+- Support checking words against multiple dictionaries via ``spelling_lang``.
+  (contributed by dhellmann)
 - Document PyEnchant's handling of identifiers containing digits and how to
   configure spelling exceptions. (contributed by dhellmann)
 
