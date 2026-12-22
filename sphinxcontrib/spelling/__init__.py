@@ -39,8 +39,6 @@ def setup(app):
     app.add_config_value("tokenizer_lang", "en_US", "env")
     # Set a user-provided list of words known to be spelled properly
     app.add_config_value("spelling_word_list_filename", None, "env")
-    # Assume anything that looks like a PyPI package name is spelled properly
-    app.add_config_value("spelling_ignore_pypi_package_names", False, "env")
     # Assume words that look like wiki page names are spelled properly
     app.add_config_value("spelling_ignore_wiki_words", True, "env")
     # Assume words that are all caps, or all caps with trailing s, are
