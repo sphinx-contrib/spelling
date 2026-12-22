@@ -94,14 +94,6 @@ Word Filters
 Enable or disable the built-in filters to control which words are
 returned by the tokenizer to be checked.
 
-``spelling_ignore_pypi_package_names=False``
-
-  Boolean controlling whether words that look like package names from
-  PyPI are treated as spelled properly. When ``True``, the current
-  list of package names is downloaded at the start of the build and
-  used to extend the list of known words in the dictionary. Defaults
-  to ``False``.
-
 ``spelling_ignore_wiki_words=True``
 
   Boolean controlling whether words that follow the CamelCase

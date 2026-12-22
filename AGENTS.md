@@ -14,3 +14,8 @@ To prepare a release:
    - Create an annotated, GPG-signed tag with `git tag -s $version -m "Release $version"`.
    - Verify signatures before pushing: `git verify-commit HEAD` and `git verify-tag $version`.
 8. Push the tag up to the origin repository to trigger the release.
+
+## Running project commands
+
+Use `uv` to run Python project commands. For example, run tests with
+`uv run pytest` and update the dependency lockfile with `uv lock`.

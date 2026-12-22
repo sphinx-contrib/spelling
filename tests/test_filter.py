@@ -149,12 +149,6 @@ def test_importable_module_with_system_exit(tmpdir):
     assert "mytestmodule" in f.found_modules
 
 
-def test_pypi_filter_factory():
-    f = filters.PyPIFilterFactory()
-    assert "sphinxcontrib-spelling" in f.words
-    assert "setuptools" in f.words
-
-
 def test_version_filter_factory():
     factory = filters.VersionFilterFactory(
         version="10.0.1.dev100",

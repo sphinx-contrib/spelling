@@ -11,7 +11,6 @@ import subprocess
 import sys
 from typing import ClassVar
 
-import requests
 from enchant.tokenize import Filter, get_tokenizer, tokenize, unit_tokenize
 from sphinx.util import logging
 
@@ -152,22 +151,6 @@ class IgnoreWordsFilterFactory:
 
     def __call__(self, tokenizer):
         return IgnoreWordsFilter(tokenizer, self.words)
-
-
-class PyPIFilterFactory(IgnoreWordsFilterFactory):
-    """Build an IgnoreWordsFilter for all of the names of packages on PyPI."""
-
-    def __init__(self):
-        r = requests.get(
-            "https://pypi.org/simple/",
-            headers={
-                "user-agent": "sphinxcontrib.spelling",
-                "accept": "application/vnd.pypi.simple.v1+json",
-            },
-        )
-        names = [i["name"] for i in r.json()["projects"]]
-        logger.debug("retrieved %d project names from pypi.org", len(names))
-        super().__init__(names)
 
 
 class PythonBuiltinsFilter(Filter):

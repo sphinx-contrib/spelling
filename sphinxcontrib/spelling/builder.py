@@ -63,9 +63,6 @@ class SpellingBuilder(Builder):
         if self.config.spelling_ignore_acronyms:
             logger.info("Ignoring acronyms")
             f.append(filters.AcronymFilter)
-        if self.config.spelling_ignore_pypi_package_names:
-            logger.info("Adding package names from PyPI to local dictionary…")
-            f.append(filters.PyPIFilterFactory())
         if self.config.spelling_ignore_python_builtins:
             logger.info("Ignoring Python builtins")
             f.append(filters.PythonBuiltinsFilter)
