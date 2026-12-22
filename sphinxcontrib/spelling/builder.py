@@ -6,6 +6,7 @@
 import collections
 import importlib
 import os
+import re
 import tempfile
 from pathlib import Path
 from typing import ClassVar
@@ -124,7 +125,7 @@ class SpellingBuilder(Builder):
         if isinstance(word_list, str):
             # Wordlist is a string. Split on comma in case it came
             # from the command line, via -D, and has multiple values.
-            word_list = word_list.split(",")
+            word_list = re.split(r"\s*,\s*", word_list)
 
         return [os.path.join(self.srcdir, p) for p in word_list]
 

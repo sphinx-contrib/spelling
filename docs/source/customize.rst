@@ -37,7 +37,8 @@ Input Options
 ``spelling_word_list_filename='spelling_wordlist.txt,another_list.txt'``
 
   Same as above, but with several files of correctly spelled words, and
-  passing the setting as a single string. 
+  passing the setting as a single string. Spaces around the commas are
+  ignored.
 
 ``spelling_exclude_patterns=['ignored_*']``
 

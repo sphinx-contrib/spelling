@@ -272,15 +272,16 @@ def test_one_word_list_str(tmpdir):
     assert os.path.basename(results[0]) == "test_wordlist.txt"
 
 
-def test_multiple_word_list_str(tmpdir):
+@pytest.mark.parametrize("separator", [",", ", ", " , "])
+def test_multiple_word_list_str(tmpdir, separator):
     # We don't expect anyone to set up their conf.py this way but it
     # simulates passing the configuration option from the command line
     # using -D.
     _srcdir, _outdir, _stdout, _stderr, app = _wordlist_sphinx_project(
         tmpdir,
-        """
+        f"""
         extensions = ['sphinxcontrib.spelling']
-        spelling_word_list_filename='test_wordlist.txt,test_wordlist2.txt'
+        spelling_word_list_filename='test_wordlist.txt{separator}test_wordlist2.txt'
         """,
     )
     results = app.builder.get_configured_wordlist_filenames()
