@@ -8,7 +8,7 @@ build:
   os: ubuntu-22.04
   # Match the newest Python version this project currently supports.
   tools:
-    python: "3.13"
+    python: "3.15"
   # PyEnchant needs the Enchant library and an English dictionary on Linux.
   apt_packages:
     - libenchant-2-2
