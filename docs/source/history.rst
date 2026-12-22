@@ -47,6 +47,8 @@ Next
 - `#127 <https://github.com/sphinx-contrib/spelling/issues/127>`__ Add
   ``spelling_show_column`` configuration option to include 1-based column
   numbers in spelling error locations. (contributed by vikashkumar302004)
+- Allow spaces around commas in the string form of
+  ``spelling_word_list_filename``. (contributed by lvuping)
 
 8.0.3
 =====
