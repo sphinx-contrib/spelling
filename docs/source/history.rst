@@ -24,17 +24,22 @@
    unicode
    unmaintained
 
+Next
+====
+
 9.0.0
 =====
 
 - Check every occurrence of a contraction, including repetitions in the same
-  document and in later documents.
+  document and in later documents. (contributed by lvuping)
 - Use deliberately misspelled words in the column and version tests so they
   also pass with dictionaries that recognize ``useable`` and ``dev``.
-- Require Python 3.14 or newer.
+  (contributed by shashwatmishra18)
+- Require Python 3.14 or newer. (contributed by dhellmann)
 - Remove the temporary copy of combined word lists when the spelling
-  build finishes.
+  build finishes. (contributed by lvuping)
 - Replace Hatch-managed development environments with uv and package extras.
+  (contributed by dhellmann)
 
 8.1.0
 =====
