@@ -902,3 +902,29 @@ def test_ignore_version_words_disabled(sphinx_project):
     assert output_text is not None
     assert "(gffac)" in output_text
     assert "(bfcdf)" in output_text
+
+
+def test_inline_markup(sphinx_project):
+    srcdir, outdir = sphinx_project
+    add_file(
+        srcdir,
+        "contents.rst",
+        """
+    Inline Markup
+    =============
+
+    **mispeledbold**, *mispeledemphasis* and
+    `mispeledlink <https://example.com>`_ are checked.
+    ``mispeledliteral`` is not, and neither are bare addresses like
+    https://mispeledhost.example or mispeleduser@mispeleddomain.example.
+    """,
+    )
+
+    _stdout, _stderr, output_text = get_sphinx_output(srcdir, outdir, "contents")
+    assert output_text is not None
+    assert "(mispeledbold)" in output_text
+    assert "(mispeledemphasis)" in output_text
+    assert "(mispeledlink)" in output_text
+    assert "(mispeledliteral)" not in output_text
+    assert "mispeledhost" not in output_text
+    assert "mispeleddomain" not in output_text
