@@ -12,7 +12,9 @@
    emacs
    env
    Gulden
+   hatchling
    Homebrew
+   leofratu
    libenchant
    macOS
    namespace
@@ -27,6 +29,9 @@
 
 Next
 ====
+
+- Keep earlier spelling filters active when removing a nested group of
+  filters with ``pop_filters()``. (contributed by leofratu)
 
 - Create a GitHub release automatically when a version tag is pushed.
   (contributed by dhellmann)
