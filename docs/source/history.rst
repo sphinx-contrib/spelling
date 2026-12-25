@@ -12,7 +12,9 @@
    emacs
    env
    Gulden
+   hatchling
    Homebrew
+   leofratu
    libenchant
    macOS
    namespace
@@ -30,6 +32,9 @@ Next
 
 - Create a GitHub release automatically when a version tag is pushed.
   (contributed by dhellmann)
+
+- Count only current misspellings when the same Sphinx application
+  builds the documentation again. (contributed by leofratu)
 
 9.1.0
 =====
