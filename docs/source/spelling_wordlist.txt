@@ -16,6 +16,7 @@ wikis
 wordfiles
 wordlist
 wordlists
+docnames
 domaindata
 uv
 vikashkumar

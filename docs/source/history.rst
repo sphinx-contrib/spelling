@@ -28,6 +28,9 @@
 Next
 ====
 
+- Check the spelling of bold text, italic text, and link text. Projects
+  may see new misspellings that were not reported before.
+
 - Create a GitHub release automatically when a version tag is pushed.
   (contributed by dhellmann)
 
