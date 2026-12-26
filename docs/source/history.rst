@@ -28,6 +28,9 @@
 Next
 ====
 
+- Fix release creation by checking out the repository before generating release
+  notes. (contributed by dhellmann)
+
 9.2.0
 =====
 
