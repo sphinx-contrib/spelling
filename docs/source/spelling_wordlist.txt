@@ -12,6 +12,7 @@ reStructuredText
 sphinxcontrib
 tokenizer
 txt
+typ
 wikis
 wordfiles
 wordlist
