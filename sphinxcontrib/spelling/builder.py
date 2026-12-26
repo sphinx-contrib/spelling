@@ -198,6 +198,9 @@ class SpellingBuilder(Builder):
         "emphasis",
         "strong",
         "reference",
+        "line",
+        "rubric",
+        "attribution",
     }
 
     def write_doc(self, docname, doctree):

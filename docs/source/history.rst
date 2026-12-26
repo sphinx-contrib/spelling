@@ -28,6 +28,9 @@
 Next
 ====
 
+- Check the spelling of line blocks, rubrics, and quote attributions.
+  Projects may see new misspellings.
+
 - Check the spelling of bold text, italic text, and link text. Projects
   may see new misspellings that were not reported before.
 
