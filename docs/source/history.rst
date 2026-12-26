@@ -31,11 +31,15 @@ Next
 - Check the spelling of line blocks, rubrics, and quote attributions.
   Projects may see new misspellings.
 
-- Check the spelling of bold text, italic text, and link text. Projects
-  may see new misspellings that were not reported before.
+9.2.0
+=====
 
+- Check the spelling of bold text, italic text, and link text. Projects
+  may see new misspellings that were not reported before. (contributed by
+  menttii)
 - Create a GitHub release automatically when a version tag is pushed.
   (contributed by dhellmann)
+- Improve release instructions for agent. (contributed by dhellmann)
 
 9.1.0
 =====
