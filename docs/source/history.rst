@@ -38,9 +38,6 @@ Next
   (contributed by dhellmann)
 - Improve release instructions for agent. (contributed by dhellmann)
 
-Next
-====
-
 9.1.0
 =====
 
