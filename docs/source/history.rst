@@ -31,6 +31,9 @@ Next
 - Check the spelling of line blocks, rubrics, and quote attributions.
   Projects may see new misspellings.
 
+- Fix release creation by checking out the repository before generating release
+  notes. (contributed by dhellmann)
+
 9.2.0
 =====
 
