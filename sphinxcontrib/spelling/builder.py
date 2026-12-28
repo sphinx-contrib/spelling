@@ -45,8 +45,6 @@ class SpellingBuilder(Builder):
             raise RuntimeError(
                 "Cannot initialize spelling builder without PyEnchant installed"
             ) from enchant_import_error
-        self.misspelling_count = 0
-
         self.env.settings["smart_quotes"] = False
         # Initialize the per-document filters
         if not hasattr(self.env, "spelling_document_words"):
@@ -164,7 +162,7 @@ class SpellingBuilder(Builder):
         return "all documents"
 
     def prepare_writing(self, docnames):
-        return
+        self.misspelling_count = 0
 
     def get_target_uri(self, docname, typ=None):
         return ""
