@@ -30,11 +30,20 @@
 Next
 ====
 
-- Create a GitHub release automatically when a version tag is pushed.
-  (contributed by dhellmann)
-
+- Fix release creation by checking out the repository before generating release
+  notes. (contributed by dhellmann)
 - Count only current misspellings when the same Sphinx application
   builds the documentation again. (contributed by leofratu)
+
+9.2.0
+=====
+
+- Check the spelling of bold text, italic text, and link text. Projects
+  may see new misspellings that were not reported before. (contributed by
+  menttii)
+- Create a GitHub release automatically when a version tag is pushed.
+  (contributed by dhellmann)
+- Improve release instructions for agent. (contributed by dhellmann)
 
 9.1.0
 =====
