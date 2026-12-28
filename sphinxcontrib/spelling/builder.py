@@ -33,6 +33,14 @@ logger = logging.getLogger(__name__)
 # TODO - Words with multiple uppercase letters treated as classes and ignored
 
 
+def remove_deleted_reports(app, env, added, changed, removed):
+    """Remove reports for documents that Sphinx no longer finds."""
+    if isinstance(app.builder, SpellingBuilder):
+        for docname in removed:
+            (Path(app.builder.outdir) / f"{docname}.spelling").unlink(missing_ok=True)
+    return ()
+
+
 class SpellingBuilder(Builder):
     """
     Spell checks a document
