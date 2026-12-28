@@ -5,8 +5,8 @@ To prepare a release:
 1. Show the user detailed list of changes since the last tag. Show each commit's title and summarize the changes after the list.
 2. Ask for a version number. The project uses semver, so propose a value but ask the user to confirm or give another value.
 3. Create and check out a branch 'release-$version'
-4. Update 'docs/source/history.rst' to change the heading "Next" to that version number.
-5. Add a new "Next" section at the top of 'docs/source/history.rst' after renaming the existing section.
+4. Update 'docs/source/history.rst' to change the existing "Next" heading to that version number.
+5. Add a new "Next" section before the newly numbered section, so "Next" is the first release-history section and appears above every numbered release section.
 6. Attribute each change in 'docs/source/history.rst' to its contributor.
 7. Commit the change and propose a PR.
    - Sign the commit with GPG.
