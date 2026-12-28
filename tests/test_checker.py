@@ -13,6 +13,29 @@ from sphinxcontrib.spelling.checker import (
     column_of_index,
     line_of_index,
 )
+from sphinxcontrib.spelling.filters import IgnoreWordsFilterFactory
+
+
+def test_nested_filters_restore_one_level_at_a_time():
+    checker = SpellingChecker(
+        lang="en_US",
+        suggest=False,
+        word_list_filename=None,
+        post_filters=[IgnoreWordsFilterFactory(["base"])],
+    )
+
+    def words():
+        return [word for word, _ in checker.tokenizer("base outer inner")]
+
+    checker.push_filters([IgnoreWordsFilterFactory(["outer"])])
+    checker.push_filters([IgnoreWordsFilterFactory(["inner"])])
+    assert words() == []
+    checker.pop_filters()
+    assert words() == ["inner"]
+    checker.pop_filters()
+    assert words() == ["outer", "inner"]
+    checker.pop_filters()
+    assert words() == ["outer", "inner"]
 
 
 def test_errors_only():

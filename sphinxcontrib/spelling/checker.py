@@ -58,21 +58,30 @@ class SpellingChecker:
         ]
         self.tokenizer = get_tokenizer(tokenizer_lang, filters=filters)
         if post_filters:
-            self.push_filters(post_filters)
+            self.tokenizer = self._with_filters(post_filters)
         self.original_tokenizer = self.tokenizer
+        self._previous_tokenizers = []
         self.suggest = suggest
         self.context_line = context_line
 
-    def push_filters(self, new_filters):
-        """Add a filter to the tokenizer chain."""
+    def _with_filters(self, new_filters):
         t = self.tokenizer
         for f in new_filters:
             t = f(t)
-        self.tokenizer = t
+        return t
+
+    def push_filters(self, new_filters):
+        """Add a group of filters to the tokenizer chain."""
+        tokenizer = self._with_filters(new_filters)
+        self._previous_tokenizers.append(self.tokenizer)
+        self.tokenizer = tokenizer
 
     def pop_filters(self):
         """Remove the filters pushed during the last call to push_filters()."""
-        self.tokenizer = self.original_tokenizer
+        if self._previous_tokenizers:
+            self.tokenizer = self._previous_tokenizers.pop()
+        else:
+            self.tokenizer = self.original_tokenizer
 
     def check(self, text):
         """Yields bad words and suggested alternate spellings."""

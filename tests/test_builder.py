@@ -534,6 +534,46 @@ def test_domain_directive(sphinx_project):
     assert output_text is None
 
 
+def test_builder_filter_survives_document_filters(sphinx_project):
+    srcdir, outdir = sphinx_project
+    add_file(
+        srcdir,
+        "conf.py",
+        """
+    extensions = ['sphinxcontrib.spelling']
+
+    def add_project_words(app):
+        from sphinxcontrib.spelling.filters import IgnoreWordsFilterFactory
+        app.builder.checker.push_filters([IgnoreWordsFilterFactory(['mispeling'])])
+
+    def setup(app):
+        app.connect('builder-inited', add_project_words)
+    """,
+    )
+    add_file(
+        srcdir,
+        "contents.rst",
+        """
+    .. spelling:word-list::
+
+       teh
+
+    mispeling teh
+
+    .. toctree::
+
+       other
+    """,
+    )
+    add_file(srcdir, "other.rst", "mispeling teh")
+
+    _, _, report = get_sphinx_output(srcdir, outdir, "contents")
+    assert report is None
+    other = outdir.join("other.spelling").read()
+    assert "(teh)" in other
+    assert "(mispeling)" not in other
+
+
 def test_domain_role(sphinx_project):
     srcdir, outdir = sphinx_project
 
