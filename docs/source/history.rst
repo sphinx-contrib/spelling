@@ -30,6 +30,8 @@
 Next
 ====
 
+- Remove spelling reports for deleted documents during incremental builds.
+
 9.3.0
 =====
 
