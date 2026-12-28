@@ -12,7 +12,9 @@
    emacs
    env
    Gulden
+   hatchling
    Homebrew
+   leofratu
    libenchant
    macOS
    namespace
@@ -33,6 +35,8 @@ Next
 
 - Fix release creation by checking out the repository before generating release
   notes. (contributed by dhellmann)
+- Count only current misspellings when the same Sphinx application
+  builds the documentation again. (contributed by leofratu)
 
 9.2.0
 =====
