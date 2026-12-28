@@ -27,6 +27,9 @@
    unicode
    unmaintained
 
+Next
+====
+
 9.3.0
 =====
 
@@ -38,9 +41,6 @@
   notes. (contributed by dhellmann)
 - Count only current misspellings when the same Sphinx application
   builds the documentation again. (contributed by leofratu)
-
-Next
-====
 
 9.2.0
 =====
