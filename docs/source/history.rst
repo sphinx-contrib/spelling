@@ -30,11 +30,20 @@
 Next
 ====
 
+- Fix release creation by checking out the repository before generating release
+  notes. (contributed by dhellmann)
 - Keep earlier spelling filters active when removing a nested group of
   filters with ``pop_filters()``. (contributed by leofratu)
 
+9.2.0
+=====
+
+- Check the spelling of bold text, italic text, and link text. Projects
+  may see new misspellings that were not reported before. (contributed by
+  menttii)
 - Create a GitHub release automatically when a version tag is pushed.
   (contributed by dhellmann)
+- Improve release instructions for agent. (contributed by dhellmann)
 
 9.1.0
 =====

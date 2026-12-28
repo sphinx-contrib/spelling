@@ -12,10 +12,12 @@ reStructuredText
 sphinxcontrib
 tokenizer
 txt
+typ
 wikis
 wordfiles
 wordlist
 wordlists
+docnames
 domaindata
 uv
 vikashkumar

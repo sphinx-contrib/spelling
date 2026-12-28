@@ -195,6 +195,9 @@ class SpellingBuilder(Builder):
         "term",
         "definition_list_item",
         "title",
+        "emphasis",
+        "strong",
+        "reference",
     }
 
     def write_doc(self, docname, doctree):
@@ -232,6 +235,9 @@ class SpellingBuilder(Builder):
             if n.tagname != "#text":
                 return False
             if n.parent and n.parent.tagname not in self.TEXT_NODES:
+                return False
+            # A bare URL or email address is a link to itself, not prose
+            if n.parent and n.parent.get("refuri") in (n, f"mailto:{n}"):
                 return False
             # Nodes marked by the spelling:ignore role
             return not hasattr(n, "spellingIgnore")
