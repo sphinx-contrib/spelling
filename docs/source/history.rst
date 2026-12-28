@@ -30,10 +30,10 @@
 Next
 ====
 
-- Fix release creation by checking out the repository before generating release
-  notes. (contributed by dhellmann)
 - Keep earlier spelling filters active when removing a nested group of
   filters with ``pop_filters()``. (contributed by leofratu)
+- Fix release creation by checking out the repository before generating release
+  notes. (contributed by dhellmann)
 
 9.2.0
 =====
