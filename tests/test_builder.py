@@ -315,6 +315,20 @@ def test_corrected_document_removes_previous_report(sphinx_project):
     assert report is None
 
 
+def test_rebuild_counts_only_current_misspellings(sphinx_project):
+    srcdir, outdir = sphinx_project
+    add_file(srcdir, "contents.rst", "A missspellling.")
+    _, stderr, app = get_sphinx_app(srcdir, outdir, "contents")
+    app.build()
+    assert "Found 1 misspelled words" in stderr.getvalue()
+
+    stderr.seek(0)
+    stderr.truncate()
+    add_file(srcdir, "contents.rst", "A correct word.")
+    app.build(force_all=True)
+    assert "misspelled words" not in stderr.getvalue()
+
+
 def test_ignore_file(sphinx_project):
     srcdir, outdir = sphinx_project
     add_file(
@@ -968,3 +982,31 @@ def test_inline_markup(sphinx_project):
     assert "(mispeledliteral)" not in output_text
     assert "mispeledhost" not in output_text
     assert "mispeleddomain" not in output_text
+
+
+def test_line_block_rubric_attribution(sphinx_project):
+    srcdir, outdir = sphinx_project
+    add_file(
+        srcdir,
+        "contents.rst",
+        """
+    Block Elements
+    ==============
+
+    | mispeledline
+
+    .. rubric:: mispeledrubric
+
+    Text.
+
+       Quoted text.
+
+       -- mispeledattribution
+    """,
+    )
+
+    _stdout, _stderr, output_text = get_sphinx_output(srcdir, outdir, "contents")
+    assert output_text is not None
+    assert "(mispeledline)" in output_text
+    assert "(mispeledrubric)" in output_text
+    assert "(mispeledattribution)" in output_text

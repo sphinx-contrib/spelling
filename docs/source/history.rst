@@ -32,8 +32,12 @@ Next
 
 - Keep earlier spelling filters active when removing a nested group of
   filters with ``pop_filters()``. (contributed by leofratu)
+- Check the spelling of line blocks, rubrics, and quote attributions.
+  Projects may see new misspellings.
 - Fix release creation by checking out the repository before generating release
   notes. (contributed by dhellmann)
+- Count only current misspellings when the same Sphinx application
+  builds the documentation again. (contributed by leofratu)
 
 9.2.0
 =====
