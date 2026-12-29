@@ -16,6 +16,7 @@ def setup(app):
     version = importlib_metadata.version("sphinxcontrib-spelling")
     logger.info("Initializing Spelling Checker %s", version)
     app.add_builder(builder.SpellingBuilder)
+    app.connect("env-get-outdated", builder.remove_deleted_reports)
     # Register the 'spelling' directive for setting parameters within
     # a document
     app.add_directive("spelling", directive.LegacySpellingDirective)
