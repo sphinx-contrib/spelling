@@ -30,6 +30,8 @@
 Next
 ====
 
+- Read contributor names from the documentation source repository.
+
 9.3.1
 =====
 

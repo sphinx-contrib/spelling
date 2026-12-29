@@ -8,6 +8,7 @@ import importlib
 import os
 import re
 import tempfile
+from functools import partial
 from pathlib import Path
 from typing import ClassVar
 
@@ -77,7 +78,7 @@ class SpellingBuilder(Builder):
             f.append(filters.ImportableModuleFilter)
         if self.config.spelling_ignore_contributor_names:
             logger.info("Ignoring contributor names")
-            f.append(filters.ContributorFilter)
+            f.append(partial(filters.ContributorFilter, cwd=self.srcdir))
         post_filters = []
         if self.config.spelling_ignore_version_words:
             logger.info("Ignoring version and release words")
