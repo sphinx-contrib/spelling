@@ -30,6 +30,8 @@
 Next
 ====
 
+- Honor the ``:spelling:ignore:`` role inside substitutions.
+
 9.3.1
 =====
 
