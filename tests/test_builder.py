@@ -315,6 +315,24 @@ def test_corrected_document_removes_previous_report(sphinx_project):
     assert report is None
 
 
+def test_rebuild_removes_report_for_deleted_document(sphinx_project):
+    srcdir, outdir = sphinx_project
+    add_file(
+        srcdir, "contents.rst", "Contents\n========\n\n.. toctree::\n\n   removed\n"
+    )
+    add_file(srcdir, "removed.rst", "Removed\n=======\n\nmissspellling\n")
+    _, _, app = get_sphinx_app(srcdir, outdir, "contents")
+    app.build()
+    report = outdir.join("removed.spelling")
+    assert report.check(file=1)
+
+    srcdir.join("removed.rst").remove()
+    add_file(srcdir, "contents.rst", "Contents\n========\n")
+    app.build()
+
+    assert not report.check()
+
+
 def test_rebuild_counts_only_current_misspellings(sphinx_project):
     srcdir, outdir = sphinx_project
     add_file(srcdir, "contents.rst", "A missspellling.")
