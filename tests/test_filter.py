@@ -6,6 +6,7 @@
 import contextlib
 import logging
 import os
+import subprocess
 import sys
 
 import pytest
@@ -82,6 +83,24 @@ def test_acronym_unicode():
 def test_contributors(name):
     f = filters.ContributorFilter(None)
     assert f._skip(name)
+
+
+@helpers.require_git_repo
+def test_contributors_with_non_utf8_git_log(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    subprocess.run(["git", "init", "-q"], check=True)
+    monkeypatch.setenv("GIT_AUTHOR_NAME", "René Example")
+    monkeypatch.setenv("GIT_AUTHOR_EMAIL", "rene@example.org")
+    monkeypatch.setenv("GIT_COMMITTER_NAME", "René Example")
+    monkeypatch.setenv("GIT_COMMITTER_EMAIL", "rene@example.org")
+    subprocess.run(
+        ["git", "commit", "--no-gpg-sign", "--allow-empty", "-qm", "initial"],
+        check=True,
+    )
+    subprocess.run(
+        ["git", "config", "i18n.logOutputEncoding", "ISO-8859-1"], check=True
+    )
+    assert filters.ContributorFilter(None)._skip("René")
 
 
 @pytest.mark.parametrize(

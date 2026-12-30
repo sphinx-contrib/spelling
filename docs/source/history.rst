@@ -30,6 +30,9 @@
 Next
 ====
 
+- Read contributor names as UTF-8 even when Git uses another log encoding.
+  (contributed by leofratu)
+
 9.3.1
 =====
 

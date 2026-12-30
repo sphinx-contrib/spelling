@@ -243,6 +243,7 @@ class ContributorFilter(IgnoreWordsFilter):
             "log",
             "--quiet",
             "--no-color",
+            "--encoding=UTF-8",
             f"--pretty=format:{self._pretty_format}",
         ]
 
