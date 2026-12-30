@@ -30,6 +30,9 @@
 Next
 ====
 
+- Allow Ctrl-C to interrupt a module lookup in ``ImportableModuleFilter``.
+  (contributed by leofratu)
+
 9.3.1
 =====
 
