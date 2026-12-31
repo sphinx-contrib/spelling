@@ -32,7 +32,7 @@ requires-python = ">=3.14"
 dependencies = ["PyEnchant>=3.1.1", "Sphinx>=9.2.0"]
 
 [project.optional-dependencies]
-docs = ["sphinx"]
+docs = ["sphinx", "sphinx-rtd-theme"]
 test = [
     "pytest",
     "pytest-cov",
