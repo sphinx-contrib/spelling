@@ -243,6 +243,8 @@ class SpellingBuilder(Builder):
         def filter(n):
             if n.tagname != "#text":
                 return False
+            if n.parent and n.parent.get("spelling_ignore"):
+                return False
             if n.parent and n.parent.tagname not in self.TEXT_NODES:
                 return False
             # A bare URL or email address is a link to itself, not prose
