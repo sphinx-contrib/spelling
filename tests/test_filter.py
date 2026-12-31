@@ -6,6 +6,7 @@
 import contextlib
 import logging
 import os
+import subprocess
 import sys
 
 import pytest
@@ -84,6 +85,24 @@ def test_contributors(name):
     assert f._skip(name)
 
 
+@helpers.require_git_repo
+def test_contributors_with_non_utf8_git_log(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    subprocess.run(["git", "init", "-q"], check=True)
+    monkeypatch.setenv("GIT_AUTHOR_NAME", "René Example")
+    monkeypatch.setenv("GIT_AUTHOR_EMAIL", "rene@example.org")
+    monkeypatch.setenv("GIT_COMMITTER_NAME", "René Example")
+    monkeypatch.setenv("GIT_COMMITTER_EMAIL", "rene@example.org")
+    subprocess.run(
+        ["git", "commit", "--no-gpg-sign", "--allow-empty", "-qm", "initial"],
+        check=True,
+    )
+    subprocess.run(
+        ["git", "config", "i18n.logOutputEncoding", "ISO-8859-1"], check=True
+    )
+    assert filters.ContributorFilter(None)._skip("René")
+
+
 @pytest.mark.parametrize(
     "word,expected",
     [
@@ -133,6 +152,17 @@ def test_importable_module_with_side_effets(tmpdir):
     # imported to find the child and that triggers the side-effect.
     assert skip_both is False
     assert "parent.child" not in f.found_modules
+
+
+def test_importable_module_allows_interrupt(monkeypatch):
+    def interrupt(name):
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr(filters.importlib.util, "find_spec", interrupt)
+    f = filters.ImportableModuleFilter(None)
+    with pytest.raises(KeyboardInterrupt):
+        f._skip("example.child")
+    assert "example.child" not in f.sought_modules
 
 
 def test_importable_module_with_system_exit(tmpdir):
