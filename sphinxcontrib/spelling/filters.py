@@ -193,10 +193,9 @@ class ImportableModuleFilter(Filter):
             return False
 
         if word not in self.sought_modules:
-            self.sought_modules.add(word)
             try:
                 mod = importlib.util.find_spec(word)
-            except BaseException as err:  # noqa: BLE001 - find_spec may raise SystemExit
+            except (Exception, SystemExit) as err:  # noqa: BLE001
                 # This could be an ImportError, SystemExit, some more detailed
                 # error out of distutils, or something else triggered
                 # by failing to be able to import a parent package to
@@ -205,6 +204,7 @@ class ImportableModuleFilter(Filter):
             else:
                 if mod is not None:
                     self.found_modules.add(word)
+            self.sought_modules.add(word)
 
         return word in self.found_modules
 
