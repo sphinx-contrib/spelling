@@ -104,4 +104,6 @@ changes using ``Fixes #NUM``, replacing ``NUM`` with the issue number.
 Release Notes
 =============
 
-Please add a release note for each pull request to ``docs/history.rst``.
+Contributors do not need to add release notes to pull requests. Release
+notes are prepared as part of the release process based on pull request
+descriptions and commit messages.

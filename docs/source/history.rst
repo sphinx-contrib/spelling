@@ -27,9 +27,6 @@
    unicode
    unmaintained
 
-Next
-====
-
 9.3.2
 =====
 

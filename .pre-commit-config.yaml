@@ -26,9 +26,3 @@ repos:
         language: system
         pass_filenames: false
         always_run: true
-      - id: history-update
-        name: Check release history update
-        entry: bash tools/history-update.sh
-        language: system
-        pass_filenames: false
-        always_run: true
