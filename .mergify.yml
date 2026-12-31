@@ -8,9 +8,6 @@ queue_rules:
       - "check-success=django"
       - "check-success=build (3.14)"
       - "check-success=build (3.15)"
-      - or:
-          - "check-success=history-update"
-          - "label=ci"
 
 pull_request_rules:
   - name: Add CI label
