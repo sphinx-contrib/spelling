@@ -30,6 +30,7 @@
 Next
 ====
 
+- Read contributor names from the documentation source repository.
 - Honor the ``:spelling:ignore:`` role inside substitutions.
 - Read contributor names as UTF-8 even when Git uses another log encoding.
   (contributed by leofratu)
