@@ -135,6 +135,17 @@ def test_importable_module_with_side_effets(tmpdir):
     assert "parent.child" not in f.found_modules
 
 
+def test_importable_module_allows_interrupt(monkeypatch):
+    def interrupt(name):
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr(filters.importlib.util, "find_spec", interrupt)
+    f = filters.ImportableModuleFilter(None)
+    with pytest.raises(KeyboardInterrupt):
+        f._skip("example.child")
+    assert "example.child" not in f.sought_modules
+
+
 def test_importable_module_with_system_exit(tmpdir):
     path = tmpdir.join("mytestmodule.py")
     path.write('raise SystemExit("exit as side-effect")\n')
