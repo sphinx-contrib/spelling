@@ -232,11 +232,11 @@ class ContributorFilter(IgnoreWordsFilter):
 
     _pretty_format = "%(trailers:key=Co-Authored-By,separator=%x0A)%x0A%an%x0A%cn"
 
-    def __init__(self, tokenizer):
-        contributors = self._get_contributors()
+    def __init__(self, tokenizer, *, cwd=None):
+        contributors = self._get_contributors(cwd)
         super().__init__(tokenizer, contributors)
 
-    def _get_contributors(self):
+    def _get_contributors(self, cwd):
         logger.info("Scanning contributors")
         cmd = [
             "git",
@@ -248,10 +248,9 @@ class ContributorFilter(IgnoreWordsFilter):
         ]
 
         try:
-            p = subprocess.run(cmd, check=True, stdout=subprocess.PIPE)
+            p = subprocess.run(cmd, check=True, capture_output=True, cwd=cwd)
         except (subprocess.CalledProcessError, FileNotFoundError) as err:
-            logger.warning("Called: %s", " ".join(cmd))
-            logger.warning("Failed to scan contributors: %s", err)
+            logger.info("Skipping contributor scan: %s", err)
             return set()
         output = p.stdout.decode("utf-8")
         tokenizer = get_tokenizer("en_US", filters=[])
