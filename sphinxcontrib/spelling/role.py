@@ -23,6 +23,5 @@ def spelling_ignore(role, rawtext, text, lineno, inliner, options=None, content=
         content = []
     if options is None:
         options = {}
-    node = nodes.Text(text)
-    node.spellingIgnore = True
+    node = nodes.inline(rawtext, text, spelling_ignore=True)
     return [node], []

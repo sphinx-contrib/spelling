@@ -769,6 +769,29 @@ def test_domain_ignore_multiple_words(sphinx_project):
     assert output_text.count("\n") == 2  # Only expect 2 errors, not 3.
 
 
+def test_domain_ignore_in_substitution(sphinx_project):
+    srcdir, outdir = sphinx_project
+    add_file(
+        srcdir,
+        "index.rst",
+        """
+        Index
+        =====
+
+        .. |term| replace:: :spelling:ignore:`zzsubstitution`
+
+        Use |term| twice: |term|.
+
+        Check the unmarked occurrence: zzsubstitution.
+        """,
+    )
+
+    _, _, report = get_sphinx_output(srcdir, outdir, "index")
+
+    assert report is not None
+    assert report.count("(zzsubstitution)") == 1
+
+
 def test_domain_ignore_output(sphinx_project):
     srcdir, outdir = sphinx_project
 
