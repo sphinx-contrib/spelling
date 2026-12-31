@@ -30,8 +30,13 @@
 Next
 ====
 
+9.3.2
+=====
+
 - Read contributor names from the documentation source repository.
+  (contributed by vikashkumar302004)
 - Honor the ``:spelling:ignore:`` role inside substitutions.
+  (contributed by vikashkumar302004)
 - Read contributor names as UTF-8 even when Git uses another log encoding.
   (contributed by leofratu)
 - Let users interrupt a module lookup in ``ImportableModuleFilter`` with
