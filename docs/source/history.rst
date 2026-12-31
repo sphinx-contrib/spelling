@@ -30,6 +30,8 @@
 Next
 ====
 
+- Read contributor names as UTF-8 even when Git uses another log encoding.
+  (contributed by leofratu)
 - Let users interrupt a module lookup in ``ImportableModuleFilter`` with
   ``Ctrl-C``.
   (contributed by leofratu)
