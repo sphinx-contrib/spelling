@@ -251,6 +251,11 @@ class SpellingBuilder(Builder):
             # A bare URL or email address is a link to itself, not prose
             if n.parent and n.parent.get("refuri") in (n, f"mailto:{n}"):
                 return False
+            # Neither is a user link, like @name that leads to .../name
+            if n.parent and (uri := n.parent.get("refuri")):
+                text = n.parent.astext()
+                if text.startswith("@") and uri.rstrip("/").endswith(f"/{text[1:]}"):
+                    return False
             # Nodes marked by the spelling:ignore role
             return not hasattr(n, "spellingIgnore")
 

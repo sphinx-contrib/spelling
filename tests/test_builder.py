@@ -1074,6 +1074,33 @@ def test_inline_markup(sphinx_project):
     assert "mispeleddomain" not in output_text
 
 
+def test_user_links(sphinx_project):
+    srcdir, outdir = sphinx_project
+    add_file(
+        srcdir,
+        "contents.rst",
+        """
+    User Links
+    ==========
+
+    `@mispuser <https://example.com/mispuser>`_ and
+    `@mispslash <https://example.com/mispslash/>`_ are skipped.
+    `@mispother <https://example.com/someone>`_,
+    `@misppart <https://example.com/xmisppart>`_,
+    `mispword <https://example.com/mispword>`_, and @misptext are checked.
+    """,
+    )
+
+    _stdout, _stderr, output_text = get_sphinx_output(srcdir, outdir, "contents")
+    assert output_text is not None
+    assert "(mispuser)" not in output_text
+    assert "(mispslash)" not in output_text
+    assert "(mispother)" in output_text
+    assert "(misppart)" in output_text
+    assert "(mispword)" in output_text
+    assert "(misptext)" in output_text
+
+
 def test_line_block_rubric_attribution(sphinx_project):
     srcdir, outdir = sphinx_project
     add_file(
